@@ -1,0 +1,195 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feliz Aniversário, Ester! 🎀</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Georgia', serif;
+  background: linear-gradient(135deg, #ffe0ec, #fff0f5, #fbd1e2);
+  color: #a84470;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+header {
+  padding: 65px 15px 35px;
+}
+
+h1 {
+  font-size: clamp(32px, 7vw, 55px);
+  color: #d94f91;
+  text-shadow: 2px 3px 8px #ffffff;
+}
+
+.subtitle { font-size: 19px; }
+
+section {
+  width: min(90%, 650px);
+  margin: 25px auto;
+  padding: 30px 20px;
+  background: #ffffffc9;
+  border: 2px solid #ffc1da;
+  border-radius: 25px;
+  box-shadow: 0 8px 25px #d77ba044;
+}
+
+.cake {
+  font-size: 95px;
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+button {
+  background: #e96da5;
+  color: white;
+  border: none;
+  border-radius: 30px;
+  padding: 15px 25px;
+  font-size: 17px;
+  cursor: pointer;
+  margin: 10px;
+  box-shadow: 0 5px 12px #d77ba055;
+  transition: .3s;
+}
+
+button:hover { transform: scale(1.07); background: #d94f91; }
+
+.letter {
+  display: none;
+  line-height: 1.9;
+  font-size: 17px;
+  animation: appear 1s;
+}
+
+#surprise {
+  display: none;
+  font-size: 22px;
+  padding: 20px;
+  animation: appear 1s;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.heart {
+  position: fixed;
+  bottom: -30px;
+  pointer-events: none;
+  animation: float 7s linear forwards;
+  z-index: 5;
+}
+
+@keyframes float {
+  to { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+}
+
+footer {
+  padding: 30px;
+  color: #b45b83;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div style="font-size:35px">🎀 🌷 🎀</div>
+  <h1>Feliz Aniversário, Ester!</h1>
+  <p class="subtitle">Hoje o dia é todinho seu! 💗</p>
+</header>
+
+<section>
+  <div class="cake">🎂</div>
+  <h2>Parabéns, Ester! 🥳</h2>
+  <p>
+    Que seu dia seja tão lindo e especial quanto você.
+    Que nunca faltem motivos para sorrir!
+  </p>
+  <p>🕯️ Faça um pedido e aproveite seu dia! 🕯️</p>
+</section>
+
+<section>
+  <h2>💌 Uma cartinha para você</h2>
+  <button onclick="abrirCarta()">Abrir minha cartinha</button>
+
+  <div class="letter" id="carta">
+    <p>Querida Ester, 💗</p>
+    <p>
+      Hoje é um dia muito especial, porque é o dia em que
+      o mundo ganhou alguém como você!
+    </p>
+    <p>
+      Que essa nova fase seja repleta de felicidade,
+      conquistas, amor, saúde e momentos inesquecíveis.
+      Nunca deixe de acreditar nos seus sonhos e de
+      enxergar o quanto você é especial.
+    </p>
+    <p>
+      Que a vida seja gentil com você e que cada novo
+      amanhecer traga uma razão para sorrir.
+    </p>
+    <p><strong>Você merece tudo de mais lindo! 💕</strong></p>
+    <p>Com carinho, um feliz aniversário! 🎀</p>
+  </div>
+</section>
+
+<section>
+  <h2>🎁 Uma surpresa para você!</h2>
+  <p>Tem mais um presentinho esperando...</p>
+  <button onclick="surpresa()">Clique para descobrir ✨</button>
+
+  <div id="surprise">
+    💗 Ester, nunca se esqueça do seu valor.
+    Você merece um mundo inteiro de coisas boas!
+    <br><br>
+    🌷 Que seus sonhos se realizem! 🌷
+    <br>
+    🎉 FELIZ ANIVERSÁRIO! 🎉
+  </div>
+</section>
+
+<footer>
+  Feito com muito carinho para Ester 💗
+  <p>🎀 🌸 🧁 🌸 🎀</p>
+</footer>
+
+<script>
+function abrirCarta() {
+  const carta = document.getElementById("carta");
+  carta.style.display = carta.style.display === "block" ? "none" : "block";
+}
+
+function surpresa() {
+  document.getElementById("surprise").style.display = "block";
+  for(let i = 0; i < 25; i++) criarCoracao();
+}
+
+function criarCoracao() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = ["💗","💕","💖","🌸","🎀"][Math.floor(Math.random()*5)];
+  heart.style.left = Math.random()*100 + "vw";
+  heart.style.fontSize = (18 + Math.random()*20) + "px";
+  heart.style.animationDuration = (4 + Math.random()*5) + "s";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 9000);
+}
+
+setInterval(criarCoracao, 700);
+</script>
+
+</body>
+</html>
